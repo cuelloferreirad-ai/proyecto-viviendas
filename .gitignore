@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Local Airflow state and temporary task output
+airflow_home/
+data/viviendas_extraido.csv
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

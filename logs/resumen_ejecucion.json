@@ -1,0 +1,29 @@
+{
+  "filas_entrada": 281,
+  "duplicados_eliminados": 1,
+  "nulos_imputados": 3,
+  "filas_finales": 280,
+  "filas_eliminadas_por_validacion": 0,
+  "registros_sqlite": 280,
+  "graficos": [
+    "01_distribucion_precios.png",
+    "02_boxplot_zona.png",
+    "03_heatmap_correlacion.png",
+    "04_area_precio.png",
+    "05_precio_habitaciones.png",
+    "06_explorador_interactivo.html"
+  ],
+  "metricas": {
+    "Regresion Lineal": {
+      "MAE": 1749222.8408627852,
+      "RMSE": 2310137.239708514,
+      "R2": 0.8593477522180877
+    },
+    "Random Forest": {
+      "MAE": 1836215.798213631,
+      "RMSE": 2398434.2930832137,
+      "R2": 0.8483903778926275
+    }
+  },
+  "modelo_seleccionado": "Regresion Lineal"
+}

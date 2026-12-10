@@ -1,0 +1,27 @@
+services:
+  viviendas-api:
+    build: .
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      AIRFLOW_HOME: /opt/airflowhome
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      VIVIENDAS_PROJECT_ROOT: /opt/proyecto_viviendas
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - .:/opt/proyecto_viviendas
+      - airflow_home:/opt/airflowhome
+    restart: unless-stopped
+
+volumes:
+  airflow_home:
