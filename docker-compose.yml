@@ -5,6 +5,19 @@ services:
       - "5000:5000"
     restart: unless-stopped
 
+  streamlit:
+    build: .
+    command: ["streamlit", "run", "dashboard.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      API_BASE_URL: http://viviendas-api:5000
+    volumes:
+      - .:/app
+    depends_on:
+      - viviendas-api
+    restart: unless-stopped
+
   airflow:
     build:
       context: .

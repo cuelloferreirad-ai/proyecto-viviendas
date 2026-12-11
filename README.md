@@ -28,11 +28,12 @@ curl -X POST http://localhost:5000/predict -H "Content-Type: application/json" -
 docker compose up --build
 ```
 
-La API queda en `http://localhost:5000`; Airflow en `http://localhost:8080` para visualizar y disparar el DAG. Las instrucciones de usuario y ejecución de Airflow están en `airflow/README.md`. Para parar la interfaz/scheduler conservando la base: `docker compose stop airflow`.
+La API queda en `http://localhost:5000`; Airflow en `http://localhost:8080` para visualizar y disparar el DAG; y la página Streamlit de presentación en `http://localhost:8501`. La página incluye resumen, exploración de datos, comparación de modelos y un formulario de predicción conectado a la API. Las instrucciones de usuario y ejecución de Airflow están en `airflow/README.md`. Para parar los servicios conservando los datos: `docker compose stop`.
 
 ## Contenido
 - `data/`: CSV original entregado, CSV limpio y SQLite (`viviendas_limpias`).
 - `src/`: extracción, transformación, carga, visualización, entrenamiento, API y orquestador.
+- `dashboard.py`: página Streamlit para presentar los datos, resultados y predicciones.
 - `notebooks/analisis_viviendas.ipynb`: exploración guiada.
 - `visualizations/`: cinco PNG y un gráfico interactivo HTML; se generan con el pipeline.
 - `models/`: modelo Joblib y métricas.
